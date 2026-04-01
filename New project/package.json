@@ -1,0 +1,17 @@
+{
+  "name": "invoice-po-verifier",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev src",
+    "build": "next build src",
+    "start": "next start src",
+    "test": "node --test tests/frontend/verification.test.mjs tests/frontend/extraction-api.test.mjs"
+  },
+  "dependencies": {
+    "next": "16.2.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  }
+}

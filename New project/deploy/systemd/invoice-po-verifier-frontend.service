@@ -1,0 +1,16 @@
+[Unit]
+Description=Invoice PO Verifier frontend
+After=network.target
+
+[Service]
+Type=simple
+User=invoicepo
+Group=invoicepo
+WorkingDirectory=/opt/invoice-po-verifier
+EnvironmentFile=/etc/invoice-po-verifier/invoice-po-verifier.env
+ExecStart=/usr/bin/env npm run start -- --hostname 127.0.0.1 --port 3000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

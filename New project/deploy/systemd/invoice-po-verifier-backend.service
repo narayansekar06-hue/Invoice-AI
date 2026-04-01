@@ -1,0 +1,16 @@
+[Unit]
+Description=Invoice PO Verifier backend
+After=network.target
+
+[Service]
+Type=simple
+User=invoicepo
+Group=invoicepo
+WorkingDirectory=/opt/invoice-po-verifier
+EnvironmentFile=/etc/invoice-po-verifier/invoice-po-verifier.env
+ExecStart=/opt/invoice-po-verifier/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
